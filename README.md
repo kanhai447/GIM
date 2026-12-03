@@ -218,6 +218,8 @@ pnpm type-check; pnpm test; pnpm build
 - `gim-v1.3`：撤回消息实现 + 撤回收尾（并发/短窗口/race）+ 好友上线提醒协议设计。
 - `gim-v1.4`：好友上线提醒单机实现 + 前后端测试/集成/E2E/race；多实例 Presence、user_confs、管理员撤回仍未实现。
 - `gim-v2.0`：V2 核心四 Phase（图片/文件/撤回/好友上线提醒单机）完成；范围外项见 [docs/v2-scope.md](docs/v2-scope.md)。
+- `gim-v2.1`：V2.0 + 架构深度文档 + 面试问答 + 审计修正（A4/A7/A8/A9/A11/K-3），无功能变更。
+- `gim-v2.2`：文档一致性修复（README 状态与已实现 V2 对齐），无功能变更。
 
 ## 已知限制
 
