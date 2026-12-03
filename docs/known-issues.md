@@ -82,6 +82,7 @@
 | E-7 | 未使用导出函数无自动扫描 | 当前以“包级可达性 + 手工 grep”为准；`internal/chat.UnavailableInboundHandler` 仅测试使用，保留为测试替身 |
 | E-8 | 图片/文件下载授权跨读消息表 | 非所有者下载时在 File 服务内查询 `chat_messages`/`group_messages` 的 JSON 引用，并用 `NOT EXISTS` 排除被撤回原消息；保持 `SELECT 1 … LIMIT 1`，但 `JSON_EXTRACT` 无索引，且下载接口无速率限制；仅影响非所有者下载路径 |
 | E-9 | 浏览器可能缓存已下载图片 | 退群/tombstone 只阻止新的服务端下载；浏览器已缓存的副本无法回收（客户端缓存语义，已记入 docs/05） |
+| E-10 | 本机大小代理变量并存导致 git push 间歇失败 | 现象：`git push` / `git ls-remote` 间歇返回 `Recv failure: Connection was reset` / `schannel: server closed abruptly`（EXIT=128），本地代理对 smart-HTTP 端点间歇 502；解决：unset 全部大小写 `http(s)_proxy` 变量并清空 `NO_PROXY` 后直连即可。复现与验证见 `agent_logs/operations/day-24/003_proxy-diagnosis.md`。 |
 
 ## 使用约定
 
