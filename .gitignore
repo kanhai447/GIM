@@ -58,3 +58,6 @@ coverage/
 Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# Local AI assistant working memory (tool artifact).
+.workbuddy/
