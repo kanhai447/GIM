@@ -2,7 +2,7 @@
 
 GIM 是一个面向后端工程能力展示的即时通信系统：Go 微服务 + 用户端 Web + 独立 Admin，覆盖鉴权、好友闭环、私聊/群聊 WebSocket、可靠消息、文件流式上传、结构化审计与可复现的 Compose 拓扑。
 
-当前状态：**V1 = COMPLETED**（文本 IM + 文件 + 好友闭环 + Admin + 审计）。基线 tag 为 `gim-v1`，本轮整理与补验证后的版本为 `gim-v1.1`；真实验证范围见 [验证状态](docs/validation-status.md)。
+当前状态：**V2.1 = COMPLETED**（V2 核心四 Phase 已完成：图片消息、普通文件消息、撤回消息、好友上线提醒单机）。最新稳定 tag 为 `gim-v2.1`；V2 完整范围见 [V2 范围](docs/v2-scope.md)，真实验证范围见 [验证状态](docs/validation-status.md)。
 
 ## V1 范围
 
@@ -223,8 +223,8 @@ pnpm type-check; pnpm test; pnpm build
 
 - 图片、普通文件、撤回与好友上线提醒已支持（`type=2/3/4` + `friend.online/offline`，单机）；管理员撤回、多实例 Presence、语音/视频/回复/引用/@/图文仍为 V2。
 - 无接收方 delivery/read receipt；ACK 只表示服务端已持久化/接受。
-- 好友 `isOnline` 在页面加载时读取，不是实时推送；申请列表只提供接收方向。
-- pending 消息不跨浏览器刷新持久化；File 尚未与消息协议集成。
+- 好友上线提醒为单机语义（Chat WS 推送 `friend.online` / `friend.offline`，多实例全局 Presence 未实现，见 K-15）；`friend.offline` 为 best-effort（K-16），HTTP 好友列表 `isOnline` 仍是权威恢复路径；申请列表只提供接收方向。
+- pending 消息不跨浏览器刷新持久化；图片/文件消息已接入消息协议（`type=2/3`），撤回与下载授权联动见 [WebSocket 协议](docs/06_WEBSOCKET_PROTOCOL.md) §5.6。
 - Audit 为 bounded best-effort，无 outbox/DLQ/exactly-once；文件无孤儿 GC。
 - 高压重启存在“DB 已提交、ACK/实时推送未完成”的窗口，可用 `clientMsgId` 重试与 history 恢复。
 - Compose 面向单机开发，无 HA/Kubernetes/内部 TLS/Secret Manager。
